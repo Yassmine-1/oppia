@@ -60,6 +60,7 @@ export class MathJaxDirective implements OnChanges, OnInit {
     }
   }
   private renderExpression(): void {
+    this.el.nativeElement.setAttribute('dir', 'ltr');
     let s = document.createElement('script');
     s.type = 'math/tex';
     s.text = this.texExpression === undefined ? '' : this.texExpression;

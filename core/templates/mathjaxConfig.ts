@@ -18,6 +18,9 @@ window.MathJax = {
       automatic: true,
       width: '500px',
     },
+    // Render \text{...} as a single text node so Arabic letters use
+    // contextual forms instead of isolated per-character glyphs.
+    mtextFontInherit: true,
     scale: 91,
     showMathMenu: false,
     useFontCache: false,

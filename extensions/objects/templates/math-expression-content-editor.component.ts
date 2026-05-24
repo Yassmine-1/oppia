@@ -140,6 +140,9 @@ export class MathExpressionContentEditorComponent implements OnInit {
   // convert a LaTeX string to an SVG.
   private convertLatexStringToSvg(inputLatexString: string) {
     const outputElement = document.createElement('div');
+    // Math is typeset LTR even on RTL pages so Arabic in \text{} keeps
+    // connected letter forms when converted to SVG.
+    outputElement.setAttribute('dir', 'ltr');
     // We need to append the element with a script tag so that Mathjax
     // can typeset and convert this element. The typesetting is not
     // possible if we don't add a script tag. The code below is similar

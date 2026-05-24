@@ -92,4 +92,9 @@ describe('MathJax directive', () => {
     expect(scriptTag).not.toBeNull();
     expect(scriptTag.textContent).toContain('/frac{z}{y}');
   }));
+
+  it('should set LTR direction on the host element for MathJax preview', () => {
+    const el = fixture.debugElement.query(By.directive(MathJaxDirective));
+    expect(el.nativeElement.getAttribute('dir')).toBe('ltr');
+  });
 });

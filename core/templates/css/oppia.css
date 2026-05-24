@@ -4182,3 +4182,9 @@ mat-tooltip-component .mat-tooltip.oppia-mat-tooltip-list {
 .hidden-element {
   outline: 0;
 }
+
+/* Keep math SVGs LTR on RTL pages so Arabic text in expressions stays joined. */
+.e2e-test-math-svg {
+  direction: ltr;
+  unicode-bidi: embed;
+}
